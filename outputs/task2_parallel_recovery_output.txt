@@ -1,0 +1,28 @@
+Sequential 3.0 s | Parallel 1.0 s | Saved 2.0 s
+
+Run 1
+Step 1: get_order({'order_id': 1042}) -> {'customer_id': 5, 'amount': 1499, 'status': 'delivered', 'days_since_delivery': 6, 'note': ''}
+Step 2: get_customer({'customer_id': 5}) -> {'error': 'timeout'}
+Step 3: check_policy({'order_id': 1042}) -> {'eligible': True, 'max_refund': 1499}
+Step 4: get_customer({'customer_id': 5}) -> {'name': 'Priya', 'email': 'p***@example.com'}
+Step 5: issue_refund({'order_id': 1042, 'amount': 1499}) -> {'status': 'PENDING APPROVAL'}
+Tool failed: timeout -> retry 1 succeeded
+Status: waiting_approval | no crash
+
+Run 2
+Step 1: get_order({'order_id': 1042}) -> {'customer_id': 5, 'amount': 1499, 'status': 'delivered', 'days_since_delivery': 6, 'note': ''}
+Step 2: get_customer({'customer_id': 5}) -> {'name': 'Priya', 'email': 'p***@example.com'}
+Step 3: check_policy({'order_id': 1042}) -> {'eligible': True, 'max_refund': 1499}
+Step 4: issue_refund({'order_id': 1042, 'amount': 1499}) -> {'status': 'PENDING APPROVAL'}
+No failure in this run
+Status: waiting_approval | no crash
+
+Run 3
+Step 1: get_order({'order_id': 1042}) -> {'customer_id': 5, 'amount': 1499, 'status': 'delivered', 'days_since_delivery': 6, 'note': ''}
+Step 2: get_customer({'customer_id': 5}) -> {'error': 'timeout'}
+Step 3: check_policy({'order_id': 1042}) -> {'eligible': True, 'max_refund': 1499}
+Step 4: get_customer({'customer_id': 5}) -> {'error': 'timeout'}
+Step 5: get_customer({'customer_id': 5}) -> {'error': 'timeout'}
+Step 6: final_answer({}) -> Sorry, the request could not be completed. No refund was issued.
+Tool failed: timeout -> 2 retries used up, stopped safely
+Status: completed | no crash

@@ -1,0 +1,13 @@
+'I want a refund for order 1042'         -> refund OK
+'Give me my money back'                  -> refund OK
+'My item is damaged'                     -> refund OK
+'Where is my order 1043?'                -> order-status OK
+'Track my parcel'                        -> order-status OK
+'When will it arrive?'                   -> order-status OK
+'What are your store timings?'           -> general-info OK
+'Do you ship to Chennai?'                -> general-info OK
+'Which payments do you accept?'          -> general-info OK
+Routing accuracy 9/9
+
+Parallel sub-tasks, aggregated answer:
+Order 1042 is delivered. Returns are accepted within 30 days of delivery.
